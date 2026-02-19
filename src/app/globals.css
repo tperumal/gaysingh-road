@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+/* ── Design Tokens ── */
+:root {
+  --background: #0a0a0a;
+  --foreground: #e8e4df;
+  --accent: #d4a054;
+  --accent-dim: #b8863a;
+  --muted: #6b6560;
+  --surface: #141414;
+  --surface-raised: #1c1c1c;
+  --border: #2a2622;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-dim: var(--accent-dim);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-border: var(--border);
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* ── Base ── */
+html {
+  color-scheme: dark;
+  min-width: 360px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--background);
+}
+
+/* ── Prose (chapter content) ── */
+.prose {
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.prose p {
+  @apply my-5 text-foreground/85 leading-relaxed text-lg;
+}
+
+.prose h1 {
+  @apply font-serif text-4xl md:text-5xl font-bold tracking-tight mt-16 mb-6 text-foreground;
+}
+
+.prose h2 {
+  @apply font-serif text-2xl md:text-3xl font-semibold tracking-tight mt-14 mb-4 text-foreground;
+}
+
+.prose h3 {
+  @apply font-serif text-xl md:text-2xl font-semibold tracking-tight mt-10 mb-3 text-foreground;
+}
+
+.prose a {
+  @apply text-accent underline underline-offset-3 decoration-accent/40 transition-colors;
+}
+
+.prose a:hover {
+  @apply decoration-accent;
+}
+
+.prose strong {
+  @apply font-semibold text-foreground;
+}
+
+.prose ul {
+  @apply list-disc pl-6 my-4;
+}
+
+.prose ol {
+  @apply list-decimal pl-6 my-4;
+}
+
+.prose li {
+  @apply my-1 text-foreground/85;
+}
+
+.prose blockquote {
+  @apply border-l-2 border-accent/50 pl-6 my-8 italic text-foreground/70;
+}
+
+.prose img {
+  @apply my-8 rounded;
+}
+
+.prose hr {
+  @apply my-12 border-border;
+}
+
+/* ── Pull Quote ── */
+.pull-quote {
+  @apply my-16 py-8 border-t border-b border-accent/30 text-center;
+}
+
+.pull-quote p {
+  @apply font-serif text-2xl md:text-3xl leading-snug text-foreground/90 italic;
+}
+
+.pull-quote cite {
+  @apply block mt-4 text-sm text-muted not-italic tracking-wide uppercase;
+}
+
+/* ── Full Bleed Image ── */
+.full-bleed {
+  @apply relative w-screen left-1/2 -translate-x-1/2 my-12;
+}
+
+.full-bleed img {
+  @apply w-full h-auto;
+}
+
+.full-bleed .caption {
+  @apply max-w-[680px] mx-auto mt-3 px-6 text-sm text-muted;
+}
+
+/* ── Fade-in animation ── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.fade-in-up-delay-1 {
+  animation-delay: 0.2s;
+}
+
+.fade-in-up-delay-2 {
+  animation-delay: 0.4s;
+}
+
+.fade-in-up-delay-3 {
+  animation-delay: 0.6s;
+}
