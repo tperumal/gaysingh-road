@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title }} · {% endif %}Gaysingh Road</title>
+<meta name="description" content="{{ description or 'Free family history for South African Indians. Ships, villages, towns and the stories in between.' }}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Work+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/css/style.css?v=20261211">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/">GAYSINGH RD</a>
+  <nav aria-label="Main">
+    <a href="/ships/">Ships</a>
+    <a href="/villages/">Villages</a>
+    <a href="/towns/">Towns</a>
+    <a href="/trace/">How to</a>
+  </nav>
+</header>
+<main id="main">
+{{ content | safe }}
+</main>
+<footer class="foot">
+  <p><a href="/gaysingh-road/">Why Gaysingh Road?</a> · <a href="/share/">Share a story</a></p>
+  <p>Gaysingh Road · a project by Todd Perumal</p>
+</footer>
+</body>
+</html>

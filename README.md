@@ -1,36 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Gaysingh Road
 
-## Getting Started
+Free family history for South African Indians: ships, villages, towns and the stories in between. Named after the road in Pietermaritzburg where Todd's grandmother lived.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Eleventy 3, plain CSS (`src/css/style.css`), hosted on Vercel. No database.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- `src/_includes/base.njk`: layout, header and footer.
+- `src/_includes/search.njk`: surname search. It sends people to FamilySearch's free "South Africa, Natal, Passenger Lists, 1860-1911" collection.
+- One `.njk` file per page in `src/`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Working on it
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+    npm install
+    npm start        # local preview at http://localhost:8080
+    npm run build    # builds to _site/
 
-## Learn More
+Bump the `?v=` on the stylesheet link in `base.njk` when you change the CSS.
 
-To learn more about Next.js, take a look at the following resources:
+## Records
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The UKZN Gandhi-Luthuli Documentation Centre's indenture spreadsheets are "all rights reserved", so this site links to them and doesn't copy them.
